@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces — true black with near-black panels */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Brand */
+    --primary: 217 91% 60%;            /* Electric blue #3B82F6 */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 199 89% 48%;       /* Lighter blue for gradients */
+
+    --secondary: 0 0% 7%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 9%;
+    --muted-foreground: 240 5% 65%;    /* zinc-400 ish */
+
+    --accent: 188 91% 43%;             /* Cyan #06B6D4 */
+    --accent-foreground: 0 0% 0%;
+
+    --highlight: 258 90% 66%;          /* Purple #8B5CF6 */
+    --highlight-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;            /* Emerald #10B981 */
+    --warning: 38 92% 50%;             /* Amber #F59E0B */
+    --destructive: 0 84% 60%;          /* Red #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 10%;                /* #1a1a1a */
+    --input: 0 0% 10%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.625rem;
+
+    /* Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(188 91% 43%) 50%, hsl(258 90% 66%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 4%) 0%, hsl(0 0% 2%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(217 91% 60% / 0.18), transparent 60%);
+
+    /* Shadows / glows */
+    --shadow-glow-primary: 0 0 40px -8px hsl(217 91% 60% / 0.55);
+    --shadow-glow-accent: 0 0 40px -8px hsl(188 91% 43% / 0.55);
+    --shadow-glow-purple: 0 0 40px -8px hsl(258 90% 66% / 0.5);
+    --shadow-elevated: 0 20px 60px -20px hsl(0 0% 0% / 0.8), 0 0 0 1px hsl(0 0% 10%);
+
+    /* Motion */
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 7%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-brand);
+  }
+  .bg-gradient-brand {
+    background-image: var(--gradient-brand);
+  }
+  .bg-gradient-surface {
+    background-image: var(--gradient-surface);
+  }
+  .glow-primary {
+    box-shadow: var(--shadow-glow-primary);
+  }
+  .glow-accent {
+    box-shadow: var(--shadow-glow-accent);
+  }
+  .glow-purple {
+    box-shadow: var(--shadow-glow-purple);
+  }
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(0 0% 100% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 100% / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .dot-pattern {
+    background-image: radial-gradient(hsl(0 0% 100% / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .glass {
+    background-color: hsl(0 0% 4% / 0.6);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+  }
+  .glow-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+    will-change: transform;
+    opacity: 0.55;
+  }
+  .terminal-border {
+    @apply border border-border rounded-xl bg-card transition-colors;
+  }
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    border-color: hsl(217 91% 60% / 0.4);
+    box-shadow: 0 0 0 1px hsl(217 91% 60% / 0.15), 0 20px 40px -20px hsl(217 91% 60% / 0.25);
+  }
+}
